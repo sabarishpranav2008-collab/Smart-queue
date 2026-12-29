@@ -1,0 +1,53 @@
+const STORAGE_KEY = "queuenova_queue_v1";
+const SERVED_KEY = "queuenova_served_v1";
+let queue = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+let served = Number(localStorage.getItem(SERVED_KEY) || 0);
+let activeToken = null;
+let nextNumber = Number(localStorage.getItem("queuenova_next_v1") || 1);
+const $ = id => document.getElementById(id);
+const token = n => "Q" + String(n).padStart(3, "0");
+function save(){localStorage.setItem(STORAGE_KEY,JSON.stringify(queue));localStorage.setItem(SERVED_KEY,String(served));localStorage.setItem("queuenova_next_v1",String(nextNumber));}
+function notify(message){$("toast").textContent=message;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),2600);}
+function render(){
+  const waiting=queue.length;
+  $("waitingCount").textContent=waiting;
+  $("servedCount").textContent=served;
+  $("listCount").textContent=waiting+" customer"+(waiting===1?"":"s");
+  const current=queue.length ? "—" : (served ? "Last served" : "—");
+  $("currentToken").textContent=queue.length?queue[0].id:current;
+  $("heroServing").textContent=queue.length?queue[0].id:(served?"Done":"Q---");
+  $("currentService").textContent=queue.length?queue[0].service:(served?"The queue is clear":"Waiting for first customer");
+  const position=activeToken?queue.findIndex(x=>x.id===activeToken):-1;
+  const wait=position>=0?position*5:0;
+  $("estimatedWait").textContent=wait+" min";
+  $("heroWait").textContent=(queue.length?Math.max(0,(queue.length-1)*5):0)+" min";
+  $("heroProgress").style.width=Math.min(100,queue.length*10)+"%";
+  if(position>=0){
+    $("emptyTicket").classList.add("hidden");$("ticketResult").classList.remove("hidden");
+    $("myToken").textContent=activeToken;
+    $("myService").textContent=queue[position].service;
+    $("myPosition").textContent=position===0?"You are next in line":"You are number "+(position+1)+" in line · Approx. "+wait+" min";
+  }else{
+    $("emptyTicket").classList.remove("hidden");$("ticketResult").classList.add("hidden");activeToken=null;
+  }
+  $("queueList").innerHTML=queue.length?queue.map((x,i)=>`<div class="queue-item"><span><b>${x.id}</b> · ${escapeHtml(x.service)}</span><span>${i===0?"Next":"Position "+(i+1)}</span></div>`).join(""):'<p class="muted">No customers are waiting.</p>';
+  $("updatedAt").textContent="Updated "+new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+document.querySelectorAll(".service").forEach(button=>button.addEventListener("click",()=>{
+  const item={id:token(nextNumber++),service:button.dataset.service};
+  queue.push(item);activeToken=item.id;save();render();notify("Your ticket "+item.id+" has been created.");
+  document.querySelector("#queue").scrollIntoView({behavior:"smooth"});
+}));
+$("cancelTicket").addEventListener("click",()=>{
+  if(!activeToken)return;queue=queue.filter(x=>x.id!==activeToken);activeToken=null;save();render();notify("Your ticket was cancelled.");
+});
+$("serveNext").addEventListener("click",()=>{
+  if(!queue.length){notify("There are no customers waiting.");return;}
+  const done=queue.shift();served++;if(activeToken===done.id)activeToken=null;save();render();notify(done.id+" has been served.");
+});
+$("resetQueue").addEventListener("click",()=>{
+  if(!confirm("Clear all waiting tickets and reset the demo queue?"))return;
+  queue=[];served=0;nextNumber=1;activeToken=null;save();render();notify("Demo queue has been reset.");
+});
+render();
