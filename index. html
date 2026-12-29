@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="QueueNova Smart Queue Management System">
+  <title>QueueNova | Smart Queue Management</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="logo">Q</span><span>Queue<span class="accent">Nova</span><small>SMART QUEUE MANAGEMENT</small></span></a>
+    <nav><a href="#services">Services</a><a href="#queue">Live Queue</a><a href="#admin">Admin</a></nav>
+    <span class="live"><i></i> SYSTEM ONLINE</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">QUEUE SMARTER. WAIT LESS.</p>
+        <h1>Your time matters.<br><span>We make waiting</span><br>simple.</h1>
+        <p class="intro">Join a queue digitally, track your position in real time, and spend less time standing in line.</p>
+        <a class="primary-link" href="#services">Get a queue ticket <b>↗</b></a>
+      </div>
+      <div class="hero-card">
+        <div class="card-head"><span>NOW SERVING</span><span class="pulse">● LIVE</span></div>
+        <div class="serving-number" id="heroServing">A001</div>
+        <div class="card-foot"><span>Estimated wait</span><strong id="heroWait">0 min</strong></div>
+        <div class="progress"><span id="heroProgress"></span></div>
+        <p class="tiny">Live queue status · Updates on this device</p>
+      </div>
+      <div class="orb orb-one"></div><div class="orb orb-two"></div>
+    </section>
+
+    <section class="stats">
+      <div><strong id="waitingCount">0</strong><span>People waiting</span></div>
+      <div><strong id="servedCount">0</strong><span>People served</span></div>
+      <div><strong>~5 min</strong><span>Average service time</span></div>
+      <div><strong>24/7</strong><span>Digital access</span></div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="section-title"><div><p class="eyebrow">START HERE</p><h2>Choose your service</h2></div><p>Select a service to generate your digital token.</p></div>
+      <div class="service-grid">
+        <button class="service" data-service="General Enquiry"><span class="service-icon">◉</span><b>General Enquiry</b><small>Information & support</small><span class="arrow">↗</span></button>
+        <button class="service" data-service="Billing"><span class="service-icon">₹</span><b>Billing</b><small>Payments & invoices</small><span class="arrow">↗</span></button>
+        <button class="service" data-service="Customer Support"><span class="service-icon">✳</span><b>Customer Support</b><small>Help with an issue</small><span class="arrow">↗</span></button>
+      </div>
+    </section>
+
+    <section class="queue-section" id="queue">
+      <div class="section-title"><div><p class="eyebrow">LIVE STATUS</p><h2>Your queue dashboard</h2></div><span class="updated" id="updatedAt">Updated just now</span></div>
+      <div class="dashboard">
+        <div class="ticket-panel">
+          <p class="eyebrow">YOUR DIGITAL TICKET</p>
+          <div class="empty-ticket" id="emptyTicket"><div class="ticket-symbol">＋</div><h3>No active ticket</h3><p>Choose a service above to join the queue.</p></div>
+          <div class="ticket-result hidden" id="ticketResult"><span class="ticket-label">YOUR TOKEN</span><strong id="myToken">A001</strong><b id="myService">General Enquiry</b><p id="myPosition">You are number 1 in line</p><button class="secondary-btn" id="cancelTicket">Cancel ticket</button></div>
+        </div>
+        <div class="now-panel"><p class="eyebrow">CURRENTLY SERVING</p><strong class="current-token" id="currentToken">—</strong><p id="currentService">Waiting for first customer</p><div class="divider"></div><div class="wait-row"><span>Estimated wait time</span><b id="estimatedWait">0 min</b></div><p class="hint">Estimates are based on a 5-minute average service time.</p></div>
+      </div>
+    </section>
+
+    <section class="admin-section" id="admin">
+      <div class="section-title"><div><p class="eyebrow">CONTROL CENTER</p><h2>Queue operator</h2></div><span class="admin-tag">DEMO ADMIN PANEL</span></div>
+      <div class="admin-panel">
+        <div><p class="eyebrow">QUEUE OPERATIONS</p><h3>Manage the waiting line</h3><p class="muted">Use these controls to simulate serving customers. Data is stored in this browser.</p></div>
+        <div class="admin-actions"><button class="dark-btn" id="serveNext">Serve next customer →</button><button class="outline-btn" id="resetQueue">Reset demo queue</button></div>
+      </div>
+      <div class="queue-list-wrap"><div class="list-heading"><b>Waiting list</b><span id="listCount">0 customers</span></div><div id="queueList" class="queue-list"><p class="muted">No customers are waiting.</p></div></div>
+    </section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#"><span class="logo">Q</span><span>Queue<span class="accent">Nova</span><small>SMART QUEUE MANAGEMENT</small></span></a><p>Designed to make every wait a little shorter.</p><span>© 2026 QueueNova · Student Project</span></footer>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
